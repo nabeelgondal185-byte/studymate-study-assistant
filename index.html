@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple, free study helper for notes, quizzes, flashcards and focus sessions.">
+  <title>StudyMate — AI Study Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="StudyMate home"><span class="brand-mark">✦</span> StudyMate</a>
+    <span class="tag">Your study space</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">LEARN SMARTER</p>
+        <h1>Your personal<br><span>study assistant.</span></h1>
+        <p class="intro">Turn your notes into revision points, quick quizzes and flashcards. No account or payment needed.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="book">✎</div><div class="spark s1">✦</div><div class="spark s2">✧</div></div>
+    </section>
+
+    <nav class="tabs" aria-label="Study tools">
+      <button class="tab active" data-tab="notes">Notes helper</button>
+      <button class="tab" data-tab="quiz">Quick quiz</button>
+      <button class="tab" data-tab="cards">Flashcards</button>
+      <button class="tab" data-tab="focus">Focus timer</button>
+    </nav>
+
+    <section id="notes" class="panel active">
+      <div class="section-heading"><div><p class="eyebrow">01 / ORGANISE</p><h2>Make your notes easier to revise</h2></div></div>
+      <label for="subject">Subject or chapter</label>
+      <input id="subject" type="text" placeholder="e.g. Biology — Cell Structure">
+      <label for="sourceNotes">Paste your study notes</label>
+      <textarea id="sourceNotes" rows="8" placeholder="Paste your own notes here. Add a blank line between topics..."></textarea>
+      <div class="actions"><button id="makeSummary" class="primary">Create revision points</button><button id="clearNotes" class="secondary">Clear</button></div>
+      <div id="summaryOutput" class="output hidden" aria-live="polite"></div>
+      <p class="hint">This starter version works in your browser and does not send your notes anywhere. Review generated points against your textbook.</p>
+    </section>
+
+    <section id="quiz" class="panel">
+      <p class="eyebrow">02 / PRACTISE</p><h2>Build a quick quiz</h2>
+      <p class="muted">Paste notes in the Notes Helper first, then generate questions based on the text.</p>
+      <button id="makeQuiz" class="primary">Generate quiz from my notes</button>
+      <div id="quizOutput" class="output hidden" aria-live="polite"></div>
+    </section>
+
+    <section id="cards" class="panel">
+      <p class="eyebrow">03 / REMEMBER</p><h2>Flashcards</h2>
+      <p class="muted">Create cards from lines written as <code>Term: definition</code> in your notes.</p>
+      <button id="makeCards" class="primary">Create flashcards</button>
+      <div id="cardsOutput" class="cards-area hidden"></div>
+    </section>
+
+    <section id="focus" class="panel">
+      <p class="eyebrow">04 / CONCENTRATE</p><h2>Focus session</h2>
+      <p class="muted">Try a short study session, then take a break.</p>
+      <div class="timer-wrap"><div id="timer" class="timer">25:00</div><p id="timerStatus">Ready when you are</p></div>
+      <div class="actions centered"><button id="startTimer" class="primary">Start</button><button id="resetTimer" class="secondary">Reset</button></div>
+      <p class="hint">The timer runs only while this page is open.</p>
+    </section>
+
+    <footer><span>StudyMate</span><span>Free starter project · Built for learning</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
